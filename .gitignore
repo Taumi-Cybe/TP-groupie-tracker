@@ -1,0 +1,27 @@
+# Ignore les fichiers générés par Go
+/bin/
+/obj/
+*.exe
+*.exe~
+*.dll
+*.so
+*.so.*
+*.dylib
+
+# Fichiers de compilation
+*.o
+*.a
+
+# Tests
+*.test
+
+# IDE et éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Dépendances
+vendor/

@@ -1,0 +1,34 @@
+<section class="hero">
+  <h1>Pensées Éternelles</h1>
+  <p class="tagline">
+    Les mots qui changent le monde — commencez votre voyage intellectuel.
+  </p>
+  <div class="cta">
+    <a class="btn" href="/collection">Découvrir</a>
+    <a class="btn secondary" href="/quotes/new">Partager</a>
+  </div>
+</section>
+
+<section class="featured">
+  <h2>Extraits sélectionnés</h2>
+  <div class="featured-grid">
+    {{range $i, $q := .Quotes}} {{if lt $i 3}}
+    <article class="card small">
+      <a href="/resource/{{$q.ID}}">
+        <img
+          src="{{$q.ImagePath}}"
+          alt="{{$q.Author}}"
+          onerror="this.style.display='none'"
+        />
+        <h3>{{$q.Author}}</h3>
+        <p class="excerpt">{{$q.Text}}</p>
+      </a>
+    </article>
+    {{end}} {{end}}
+  </div>
+</section>
+
+<script>
+  // tiny helper to allow template slice fallback when not supported
+  // If the server-side template engine lacks add function, this will do nothing; it's harmless.
+</script>

@@ -1,0 +1,30 @@
+{{ if .Quotes }}
+<ul class="quotes">
+  {{ range .Quotes }}
+  <li class="quote">
+    <img
+      src="{{ if .ImagePath }}{{ .ImagePath }}{{ else }}/static/images/parchment.svg{{ end }}"
+      alt="{{ .Author }}"
+    />
+    <blockquote>{{ .Text }}</blockquote>
+    <p class="author">— {{ .Author }}</p>
+    <p class="meta">
+      Catégorie: <a href="/category/{{ .Category }}">{{ .Category }}</a>
+    </p>
+    <form method="post" action="/quotes/delete" class="inline-form">
+      <input type="hidden" name="id" value="{{ .ID }}" />
+      <button type="submit" class="btn danger">Supprimer</button>
+    </form>
+    <form method="post" action="/favorites/toggle" class="inline-form">
+      <input type="hidden" name="id" value="{{ .ID }}" />
+      <button type="submit" class="btn">
+        {{ if .Favorite }}★ Favori{{ else }}☆ Marquer{{ end }}
+      </button>
+    </form>
+    <a class="btn secondary" href="/resource/{{ .ID }}">Détails</a>
+  </li>
+  {{ end }}
+</ul>
+{{ else }}
+<p>Aucune citation disponible.</p>
+{{ end }}

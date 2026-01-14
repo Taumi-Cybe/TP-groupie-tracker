@@ -1,0 +1,134 @@
+<section class="profile-container">
+  <div class="profile-header">
+    <div class="avatar avatar-{{.User.Avatar}}">
+      {{ $parts := split .User.Name " " }}{{ $first := index $parts 0 }}{{
+      $initial := slice $first 0 1 }}{{ $initial | upper }}
+    </div>
+    <div class="profile-info">
+      <h2>{{.User.Name}}</h2>
+      <p class="email">{{.User.Email}}</p>
+      <a href="/logout" class="btn logout-btn">Se déconnecter</a>
+    </div>
+  </div>
+
+  <div class="profile-sections">
+    <!-- Prise de notes -->
+    <section class="profile-section">
+      <div class="profile-header">
+        <div class="profile-welcome">
+          <div class="avatar-gradient">
+            <div class="avatar-initial avatar-{{.User.Avatar}}">
+              {{ $parts := split .User.Name " " }}{{ $first := index $parts 0
+              }}{{ $initial := slice $first 0 1 }}{{ $initial | upper }}
+            </div>
+          </div>
+          <div class="welcome-text">
+            <h2>Bonjour, {{.User.Name}} 👋</h2>
+            <p>
+              Bienvenue sur ton espace. Ici tu peux retrouver tes notes, favoris
+              et citations ajoutées.
+            </p>
+          </div>
+          <div class="profile-stats">
+            <div class="stat-box">
+              <strong>{{len .Notes}}</strong>
+              <span>Notes</span>
+            </div>
+            <div class="stat-box">
+              <strong>{{len .Favorites}}</strong>
+              <span>Favoris</span>
+            </div>
+            <div class="stat-box">
+              <strong>{{len .Added}}</strong>
+              <span>Citations ajoutées</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {{if .Notes}}
+      <div class="notes-list">
+        {{range .Notes}}
+        <div class="note-item">
+          <p class="note-content">{{.Content}}</p>
+          <p class="note-date">{{.CreatedAt}}</p>
+          <form action="/notes/delete" method="post" style="display: inline">
+            <input type="hidden" name="id" value="{{.ID}}" />
+            <button type="submit" class="btn-delete">Supprimer</button>
+          </form>
+        </div>
+        {{end}}
+      </div>
+      {{else}}
+      <p class="empty-message">
+        Pas encore de notes.
+        <a href="#"> Créez votre première note</a>
+      </p>
+      {{end}}
+    </section>
+
+    <!-- Favoris -->
+    <section class="profile-section">
+      <h3>❤️ Mes Favoris ({{len .Favorites}})</h3>
+      {{if .Favorites}}
+      <div class="quotes-grid">
+        {{range .Favorites}}
+        <div class="quote-card">
+          <p class="quote-text">"{{.Text}}"</p>
+          <p class="quote-author">— {{.Author}}</p>
+          <a href="/resource/{{.ID}}" class="read-more">Voir détails</a>
+        </div>
+        {{end}}
+      </div>
+      {{else}}
+      <p class="empty-message">
+        Pas encore de favoris. <a href="/collection">Explorez les citations</a>
+      </p>
+      {{end}}
+    </section>
+
+    <!-- Citations Ajoutées -->
+    <section class="profile-section">
+      <h3>✨ Mes Citations Ajoutées ({{len .Added}})</h3>
+      {{if .Added}}
+      <div class="quotes-grid">
+        {{range .Added}}
+        <div class="quote-card">
+          <p class="quote-text">"{{.Text}}"</p>
+          <p class="quote-author">— {{.Author}}</p>
+          <a href="/resource/{{.ID}}" class="read-more">Voir détails</a>
+        </div>
+        {{end}}
+      </div>
+      {{else}}
+      <p class="empty-message">
+        Vous n'avez pas encore ajouté de citation.
+        <a href="/quotes/new">Créer une citation</a>
+      </p>
+      {{end}}
+    </section>
+
+    <!-- Ajouter une citation -->
+    <section class="profile-section add-quote-section">
+      <h3>✏️ Ajouter une citation</h3>
+      <form method="post" action="/quotes">
+        <label>
+          Auteur
+          <input name="author" required />
+        </label>
+        <label>
+          Texte
+          <textarea name="text" rows="3" required></textarea>
+        </label>
+        <label>
+          Catégorie
+          <input name="category" />
+        </label>
+        <button type="submit" class="btn">Ajouter la citation</button>
+      </form>
+    </section>
+  </div>
+  <div class="logout-bottom">
+    <a href="/logout" class="btn danger">Se déconnecter</a>
+  </div>
+</section>

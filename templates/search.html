@@ -1,0 +1,20 @@
+<section class="search-results">
+  <h2>Résultats pour «{{ .Query }}»</h2>
+  {{ if .Quotes }}
+  <ul class="quotes">
+    {{ range .Quotes }}
+    <li class="quote">
+      <img
+        src="{{ if .ImagePath }}{{ .ImagePath }}{{ else }}/static/images/parchment.svg{{ end }}"
+        alt="{{ .Author }}"
+      />
+      <blockquote>{{ .Text }}</blockquote>
+      <p class="author">— {{ .Author }}</p>
+      <a class="btn secondary" href="/resource/{{ .ID }}">Détails</a>
+    </li>
+    {{ end }}
+  </ul>
+  {{ else }}
+  <p>Aucun résultat.</p>
+  {{ end }}
+</section>

@@ -1,0 +1,49 @@
+<section class="login-container">
+  <div class="login-box">
+    <h2>Créer un compte</h2>
+    <form method="post" action="/register">
+      <div class="form-group">
+        <label for="name">Nom complet</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Votre nom"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="votre@email.com"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="••••••••"
+          required
+        />
+      </div>
+      <div class="form-group">
+        <label for="confirm">Confirmer mot de passe</label>
+        <input
+          type="password"
+          id="confirm"
+          name="confirm"
+          placeholder="••••••••"
+          required
+        />
+      </div>
+      <button type="submit" class="btn">Créer un compte</button>
+    </form>
+    <p class="login-footer">Déjà inscrit ? <a href="/login">Se connecter</a></p>
+  </div>
+</section>

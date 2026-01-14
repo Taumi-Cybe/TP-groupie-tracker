@@ -1,0 +1,16 @@
+<section class="category">
+  <h2>Catégorie: {{ .Category }}</h2>
+  {{ if .Quotes }}
+  <ul class="quotes">
+    {{ range .Quotes }}
+    <li class="quote">
+      <blockquote>{{ .Text }}</blockquote>
+      <p class="author">— {{ .Author }}</p>
+      <a class="btn secondary" href="/resource/{{ .ID }}">Détails</a>
+    </li>
+    {{ end }}
+  </ul>
+  {{ else }}
+  <p>Aucune ressource dans cette catégorie.</p>
+  {{ end }}
+</section>

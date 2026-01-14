@@ -1,0 +1,37 @@
+<article class="resource">
+  <h2>Détails</h2>
+  <div class="resource-container">
+    <div class="resource-image">
+      <img
+        src="{{ if .Quote.ImagePath }}{{ .Quote.ImagePath }}{{ else }}/static/images/parchment.svg{{ end }}"
+        alt="{{ .Quote.Author }}"
+      />
+    </div>
+    <div class="resource-details">
+      <blockquote>{{ .Quote.Text }}</blockquote>
+      <p class="author">— {{ .Quote.Author }}</p>
+      <p class="meta">
+        Catégorie:
+        <a href="/category/{{ .Quote.Category }}">{{ .Quote.Category }}</a>
+      </p>
+      <section class="interpretation">
+        <h3>Interprétation</h3>
+        <p>{{ .Interpretation }}</p>
+      </section>
+      <section class="bio">
+        <h3>Sa Biographie</h3>
+        <p>{{ .Bio }}</p>
+      </section>
+      <div class="resource-actions">
+        <form method="post" action="/favorites/toggle">
+          <input type="hidden" name="id" value="{{ .Quote.ID }}" />
+          <button class="btn" type="submit">
+            {{ if .Quote.Favorite }}★ Retirer des favoris{{ else }}☆ Ajouter aux
+            favoris{{ end }}
+          </button>
+        </form>
+        <a class="btn secondary" href="/collection">Retour</a>
+      </div>
+    </div>
+  </div>
+</article>

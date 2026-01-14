@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pensées Éternelles</title>
+    <!-- Branding fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header>
+      <h1 class="branding">
+        <a href="/"
+          ><span class="logo-mark" aria-hidden="true">◐</span> Pensées
+          Éternelles</a
+        >
+      </h1>
+      <nav>
+        <a href="/">Accueil</a>
+        <a href="/collection">Collection</a>
+        <a href="/favorites">Favoris</a>
+        <a href="/about">À-propos</a>
+      </nav>
+      <div class="header-right">
+        <form action="/search" method="get" class="search-form">
+          <input name="q" placeholder="Rechercher..." />
+          <button class="btn" type="submit">Rechercher</button>
+        </form>
+        <a id="auth-link" class="btn small" href="/login">Connexion</a>
+        <span
+          id="auth-avatar"
+          class="header-avatar"
+          style="display: none"
+        ></span>
+      </div>
+    </header>
+    <main>
+      <div id="page-context"></div>
+
+      <script>
+        // Highlight active nav link and adapt auth link per page
+        document.addEventListener("DOMContentLoaded", function () {
+          try {
+            const path = location.pathname || "/";
+            // highlight active
+            document.querySelectorAll("header nav a").forEach((a) => {
+              if (
+                a.getAttribute("href") === path ||
+                (a.getAttribute("href") !== "/" &&
+                  path.startsWith(a.getAttribute("href")))
+              ) {
+                a.classList.add("active");
+              } else {
+                a.classList.remove("active");
+              }
+            });
+            // adapt auth link text depending on page context and user session
+            const auth = document.getElementById("auth-link");
+            const avatarEl = document.getElementById("auth-avatar");
+
+            // fetch current user
+            fetch("/api/me")
+              .then((res) => {
+                if (res.status === 204) return null;
+                return res.json();
+              })
+              .then((user) => {
+                if (user) {
+                  // show avatar (initial) and name
+                  auth.textContent = user.name;
+                  auth.href = "/profile";
+                  avatarEl.style.display = "inline-flex";
+                  avatarEl.textContent = (user.name || "")
+                    .slice(0, 1)
+                    .toUpperCase();
+                  avatarEl.style.backgroundColor = getAvatarColor(user.avatar);
+                  avatarEl.title = user.name;
+                }
+              })
+              .catch(() => {});
+
+            function getAvatarColor(name) {
+              switch (name) {
+                case "teal":
+                  return "#00d084";
+                case "purple":
+                  return "#a855f7";
+                case "amber":
+                  return "#f59e0b";
+                case "rose":
+                  return "#ff5c9e";
+                case "blue":
+                  return "#3b82f6";
+                default:
+                  return "#a855f7";
+              }
+            }
+
+            // adapt auth link text depending on page context
+            // adapt auth link text depending on page context
+
+            if (path === "/") {
+              auth.textContent = "Connexion";
+              auth.href = "/login";
+            } else if (path.startsWith("/profile")) {
+              auth.textContent = "Mon Profil";
+              auth.href = "/profile";
+            } else if (path.startsWith("/collection")) {
+              auth.textContent = "Se connecter pour partager";
+              auth.href = "/login";
+            } else if (path.startsWith("/resource")) {
+              auth.textContent = "Se connecter pour commenter";
+              auth.href = "/login";
+            } else if (path.startsWith("/favorites")) {
+              auth.textContent = "Gérer mes favoris";
+              auth.href = "/login";
+            } else if (path.startsWith("/about")) {
+              auth.textContent = "Nous rejoindre";
+              auth.href = "/login";
+            } else {
+              auth.textContent = "Connexion";
+              auth.href = "/login";
+            }
+          } catch (e) {
+            console.warn(e);
+          }
+        });
+      </script>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<h2>Nouvelle citation</h2>
+<form method="post" action="/quotes" class="form">
+  <label
+    >Auteur
+    <input name="author" required />
+  </label>
+  <label
+    >Texte
+    <textarea name="text" rows="4" required></textarea>
+  </label>
+  <label
+    >Catégorie
+    <input name="category" />
+  </label>
+  <div class="actions">
+    <button type="submit" class="btn">Ajouter</button>
+    <a href="/" class="btn secondary">Annuler</a>
+  </div>
+</form>
